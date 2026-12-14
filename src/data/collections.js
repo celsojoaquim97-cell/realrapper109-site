@@ -1,0 +1,20 @@
+export const siteName = 'REALRAPPER109';
+
+// Manifesto da marca — copy final passa por revisão do cliente.
+export const manifest =
+  'Protocolo de rua. Estampas geométricas aplicadas à mão — cada peça é um registro único. Preto, branco e azul: o sistema inteiro.';
+
+export const collections = [
+  {
+    slug: 'colecao-001',
+    name: 'Coleção 001',
+    year: '2026',
+    description: 'Peças com estampa geométrica aplicada à mão. Preto, branco e azul.',
+    cover: '/images/capa-preta-1.jpg',
+    pieces: [
+      { name: 'Camiseta Geométrica Preta', image: '/images/camiseta-preta-1.jpg', price: 'R$ 199' },
+      { name: 'Camiseta Geométrica Preta — Editorial', image: '/images/camiseta-preta-2.jpg', price: 'R$ 199' },
+      { name: 'Camiseta Geométrica Branca', image: '/images/camiseta-branca-1.jpg', price: 'R$ 199' },
+    ],
+  },
+];
