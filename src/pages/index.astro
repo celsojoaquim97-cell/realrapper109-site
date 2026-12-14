@@ -1,9 +1,55 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import HeroSection from '../components/HeroSection.astro';
+import CollectionCard from '../components/CollectionCard.astro';
+import { collections, manifest } from '../data/collections';
+
+const featured = collections[0];
 ---
 
 <Layout title="Início">
-	<main class="mx-auto max-w-6xl px-4 pt-16 md:px-6">
-		<h1>Astro</h1>
+	<main class="pt-16">
+		<HeroSection
+			image="/images/capa-preta-1.jpg"
+			heading="REALRAPPER109"
+			subheading="Streetwear de rua. Estampas geométricas aplicadas à mão — preto, branco e azul."
+		/>
+
+		<section class="bg-black py-24">
+			<div class="mx-auto max-w-6xl px-4 md:px-6">
+				<p class="max-w-4xl font-display text-3xl md:text-5xl">{manifest}</p>
+			</div>
+		</section>
+
+		<section class="mx-auto max-w-6xl px-4 pb-24 md:px-6">
+			<h2 class="font-display text-3xl font-bold uppercase md:text-4xl">
+				Coleção atual
+			</h2>
+			<div class="mt-8 max-w-sm">
+				<CollectionCard
+					slug={featured.slug}
+					name={featured.name}
+					year={featured.year}
+					cover={featured.cover}
+					description={featured.description}
+				/>
+			</div>
+		</section>
+
+		<section class="relative h-[60vh] w-full overflow-hidden">
+			<img
+				src="/images/editorial-bw.jpg"
+				alt="Editorial REALRAPPER109 em preto e branco"
+				class="absolute inset-0 h-full w-full object-cover"
+			/>
+			<div class="absolute inset-0 bg-black/60"></div>
+			<div class="relative flex h-full items-end">
+				<div class="mx-auto w-full max-w-6xl px-4 pb-16 md:px-6">
+					<blockquote class="max-w-2xl font-display text-2xl uppercase md:text-4xl">
+						A rua é o ateliê. Cada peça é um registro único.
+					</blockquote>
+				</div>
+			</div>
+		</section>
 	</main>
 </Layout>
