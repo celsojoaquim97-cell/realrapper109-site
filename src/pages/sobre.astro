@@ -1,0 +1,56 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { manifest } from '../data/collections';
+
+const values = [
+	{
+		title: 'Feito à mão',
+		description: 'Estampas geométricas aplicadas uma a uma, peça por peça.',
+	},
+	{
+		title: 'Edições limitadas',
+		description: 'Poucas unidades de cada peça — quem veste, não repete.',
+	},
+	{
+		title: 'Identidade própria',
+		description: 'Preto, branco e azul. Nada além do essencial.',
+	},
+];
+---
+
+<Layout title="Sobre">
+	<main class="pt-16">
+		<section class="mx-auto max-w-6xl px-4 pt-24 md:px-6">
+			<div class="grid gap-10 md:grid-cols-2 md:gap-12">
+				<div>
+					<h1 class="font-display text-5xl uppercase">Sobre</h1>
+					<p class="mt-8 text-xl leading-relaxed text-white/80">
+						{manifest}
+					</p>
+				</div>
+				<img
+					src="/images/editorial-bw.jpg"
+					alt="Editorial REALRAPPER109 em preto e branco"
+					class="h-full min-h-[400px] w-full object-cover"
+				/>
+			</div>
+		</section>
+
+		<section class="mx-auto max-w-6xl px-4 py-24 md:px-6">
+			<div class="grid gap-8 sm:grid-cols-3">
+				{
+					values.map((value) => (
+						<div class="border-t border-brand-blue pt-6">
+							<h2 class="font-display uppercase text-lg">{value.title}</h2>
+							<p class="mt-3 text-sm text-white/60">{value.description}</p>
+						</div>
+					))
+				}
+			</div>
+
+			<p class="mt-16 font-display text-3xl">
+				REALRAPPER109 — vista quem entende.
+			</p>
+		</section>
+	</main>
+</Layout>
