@@ -1,0 +1,29 @@
+---
+const socials = [
+	{ href: '#', label: 'Instagram' },
+	{ href: '#', label: 'TikTok' },
+];
+---
+
+<footer class="border-t border-white/10 bg-black py-12">
+	<div
+		class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 px-4 md:flex-row md:items-center md:px-6"
+	>
+		<div>
+			<p class="font-display font-bold tracking-tight text-white">REALRAPPER109</p>
+			<p class="mt-2 text-sm text-white/60">© 2026 REALRAPPER109 — Todos os direitos reservados.</p>
+		</div>
+
+		<nav class="flex gap-6 text-sm" aria-label="Redes sociais">
+			{
+				socials.map(({ href, label }) => (
+					<a href={href} class="text-white/60 transition-colors hover:text-brand-blue">
+						{label}
+					</a>
+				))
+			}
+		</nav>
+	</div>
+
+	<div class="mt-10 h-px w-full bg-brand-blue"></div>
+</footer>
