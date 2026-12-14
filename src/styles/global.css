@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+/* Brand design tokens */
+@theme {
+  --color-brand-blue: #2563EB;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: Inter, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-black text-white font-body antialiased;
+}
