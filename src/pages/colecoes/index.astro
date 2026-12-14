@@ -1,0 +1,29 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CollectionCard from '../../components/CollectionCard.astro';
+import { collections } from '../../data/collections';
+---
+
+<Layout title="Coleções">
+	<main class="pt-16">
+		<section class="mx-auto max-w-6xl px-4 pb-24 md:px-6">
+			<h1 class="font-display text-5xl uppercase pt-24">Coleções</h1>
+
+			{collections.length === 0 ? (
+				<p class="mt-8 text-white/60">Nenhuma coleção disponível ainda.</p>
+			) : (
+				<div class="mt-8 grid md:grid-cols-2 gap-8">
+					{collections.map((collection) => (
+						<CollectionCard
+							slug={collection.slug}
+							name={collection.name}
+							year={collection.year}
+							cover={collection.cover}
+							description={collection.description}
+						/>
+					))}
+				</div>
+			)}
+		</section>
+	</main>
+</Layout>
