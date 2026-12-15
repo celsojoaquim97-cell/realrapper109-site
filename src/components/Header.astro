@@ -1,5 +1,8 @@
 ---
 const pathname = Astro.url.pathname;
+const current = pathname.replace(/\/+$/, '') || '/';
+
+const isActive = (href: string) => current === href || current.startsWith(href + '/');
 
 const links = [
 	{ href: '/colecoes', label: 'Coleções' },
@@ -22,9 +25,9 @@ const links = [
 					<a
 						href={href}
 						class={`text-sm font-medium transition-colors ${
-							pathname === href ? 'text-brand-blue' : 'text-white hover:text-brand-blue'
+							isActive(href) ? 'text-brand-blue' : 'text-white hover:text-brand-blue'
 						}`}
-						aria-current={pathname === href ? 'page' : undefined}
+						aria-current={isActive(href) ? 'page' : undefined}
 					>
 						{label}
 					</a>
@@ -66,9 +69,9 @@ const links = [
 					<a
 						href={href}
 						class={`py-3 text-sm font-medium transition-colors ${
-							pathname === href ? 'text-brand-blue' : 'text-white hover:text-brand-blue'
+							isActive(href) ? 'text-brand-blue' : 'text-white hover:text-brand-blue'
 						}`}
-						aria-current={pathname === href ? 'page' : undefined}
+						aria-current={isActive(href) ? 'page' : undefined}
 					>
 						{label}
 					</a>
@@ -81,9 +84,23 @@ const links = [
 <script>
 	const btn = document.getElementById('menu-toggle');
 	const menu = document.getElementById('mobile-menu');
+
+	function setOpen(open: boolean) {
+		if (!btn) return;
+		btn.setAttribute('aria-expanded', String(open));
+		btn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+		menu?.toggleAttribute('hidden', !open);
+	}
+
 	btn?.addEventListener('click', () => {
 		const open = btn.getAttribute('aria-expanded') === 'true';
-		btn.setAttribute('aria-expanded', String(!open));
-		menu?.toggleAttribute('hidden', open);
+		setOpen(!open);
+	});
+
+	document.addEventListener('keydown', (event) => {
+		if (event.key !== 'Escape') return;
+		if (btn?.getAttribute('aria-expanded') !== 'true') return;
+		setOpen(false);
+		btn?.focus();
 	});
 </script>
