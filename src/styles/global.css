@@ -14,3 +14,11 @@ html {
 body {
   @apply bg-black text-white font-body antialiased;
 }
+
+/* Degrade-safe scroll reveal: content stays visible when JS is absent */
+.reveal { opacity: 1; }
+html.js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+html.js .reveal.is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html.js .reveal { opacity: 1; transform: none; transition: none; }
+}
