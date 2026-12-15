@@ -1,15 +1,31 @@
 ---
 interface Props {
 	image: string;
+	video?: string;
 	heading: string;
 	subheading: string;
 }
 
-const { image, heading, subheading } = Astro.props;
+const { image, video, heading, subheading } = Astro.props;
 ---
 
 <section class="relative min-h-[90vh] w-full overflow-hidden">
-	<img src={image} alt="" class="absolute inset-0 h-full w-full object-cover" />
+	{
+		video ? (
+			<video
+				src={video}
+				poster={image}
+				autoplay
+				muted
+				loop
+				playsinline
+				aria-hidden="true"
+				class="absolute inset-0 h-full w-full object-cover"
+			/>
+		) : (
+			<img src={image} alt="" class="absolute inset-0 h-full w-full object-cover" />
+		)
+	}
 	<div class="absolute inset-0 bg-black/60"></div>
 
 	<div class="relative flex min-h-[90vh] items-center">
