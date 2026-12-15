@@ -5,7 +5,7 @@ const socials = [
 ];
 ---
 
-<footer class="border-t border-white/10 bg-black py-12">
+<footer class="border-t border-black/10 bg-white py-12">
 	<div
 		class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 px-4 md:flex-row md:items-center md:px-6"
 	>
@@ -15,17 +15,16 @@ const socials = [
 				alt="REALRAPPER109"
 				width="800"
 				height="267"
-				class="h-10 w-auto"
+				class="h-8 w-auto"
 				loading="lazy"
 			/>
-			<p class="mt-3 font-display font-bold tracking-tight text-white">REALRAPPER109</p>
-			<p class="mt-2 text-sm text-white/60">© 2026 REALRAPPER109 — Todos os direitos reservados.</p>
+			<p class="mt-3 text-sm text-black/60">© 2026 — Todos os direitos reservados.</p>
 		</div>
 
 		<nav class="flex gap-6 text-sm" aria-label="Redes sociais">
 			{
 				socials.map(({ href, label }) => (
-					<a href={href} class="text-white/60 transition-colors hover:text-brand-blue">
+					<a href={href} class="text-black/60 transition-colors hover:text-brand-blue">
 						{label}
 					</a>
 				))

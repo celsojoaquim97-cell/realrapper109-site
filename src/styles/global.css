@@ -12,7 +12,7 @@ html {
 }
 
 body {
-  @apply bg-black text-white font-body antialiased;
+  @apply bg-white text-black font-body antialiased;
 }
 
 /* Degrade-safe scroll reveal: content stays visible when JS is absent */
