@@ -6,8 +6,8 @@ export const manifest =
 
 export const collections = [
   {
-    slug: 'colecao-001',
-    name: 'Coleção 001',
+    slug: 'transformers109',
+    name: 'Transformers109',
     year: '2026',
     description: 'Peças com estampa geométrica aplicada à mão. Preto, branco e azul.',
     cover: '/images/capa-preta-1.jpg',
