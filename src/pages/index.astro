@@ -17,11 +17,18 @@ const featured = collections[0];
 
 		<section class="reveal bg-black py-24">
 			<div class="mx-auto max-w-6xl px-4 md:px-6">
+				<img
+					src="/images/logo.png"
+					alt="REALRAPPER109"
+					width="438"
+					height="100"
+					class="mb-10 h-20 w-auto md:h-24"
+				/>
 				<p class="max-w-4xl font-display text-3xl md:text-5xl">{manifest}</p>
 			</div>
 		</section>
 
-		<section class="mx-auto max-w-6xl px-4 pb-24 md:px-6">
+		<section class="reveal mx-auto max-w-6xl px-4 pb-24 md:px-6">
 			<h2 class="font-display text-3xl font-bold uppercase md:text-4xl">
 				Coleção atual
 			</h2>
@@ -33,6 +40,25 @@ const featured = collections[0];
 					cover={featured.cover}
 					description={featured.description}
 				/>
+			</div>
+		</section>
+
+		<section class="reveal bg-white py-24">
+			<div class="mx-auto max-w-6xl px-4 md:px-6">
+				<h2 class="font-display text-3xl font-bold uppercase text-black md:text-4xl">
+					Filme da coleção
+				</h2>
+				<video
+					src="/videos/filme.mov"
+					controls
+					muted
+					loop
+					playsinline
+					preload="metadata"
+					class="mt-8 aspect-video w-full bg-black object-cover"
+				>
+					Seu navegador não suporta vídeo.
+				</video>
 			</div>
 		</section>
 

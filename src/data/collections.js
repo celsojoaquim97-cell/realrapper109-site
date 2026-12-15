@@ -15,6 +15,8 @@ export const collections = [
       { name: 'Camiseta Geométrica Preta', image: '/images/camiseta-preta-1.jpg', price: 'R$ 199' },
       { name: 'Camiseta Geométrica Preta — Editorial', image: '/images/camiseta-preta-2.jpg', price: 'R$ 199' },
       { name: 'Camiseta Geométrica Branca', image: '/images/camiseta-branca-1.jpg', price: 'R$ 199' },
+      { name: 'Camiseta Geométrica Branca — Manga Roll', image: '/images/camiseta-branca-2.jpg', price: 'R$ 199' },
+      { name: 'Camiseta Geométrica Branca — Retrato', image: '/images/camiseta-branca-3.jpg', price: 'R$ 199' },
     ],
   },
 ];
