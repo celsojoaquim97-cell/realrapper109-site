@@ -22,3 +22,12 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# OpenCode superpowers working files
+.superpowers/
+
+# local netlify folder
+.netlify/
+
+# Local Netlify folder
+.netlify
