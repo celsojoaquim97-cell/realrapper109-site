@@ -18,7 +18,7 @@ const links = [
 				alt="REALRAPPER109"
 				width="800"
 				height="267"
-				class="h-7 w-auto"
+				class="h-6 w-auto md:h-7"
 				loading="eager"
 			/>
 		</a>
@@ -28,7 +28,7 @@ const links = [
 				links.map(({ href, label }) => (
 					<a
 						href={href}
-						class={`text-sm font-medium transition-colors ${
+						class={`text-xs font-medium uppercase tracking-[0.15em] transition-colors ${
 							isActive(href) ? 'text-brand-blue' : 'text-black hover:text-brand-blue'
 						}`}
 						aria-current={isActive(href) ? 'page' : undefined}
@@ -72,7 +72,7 @@ const links = [
 				links.map(({ href, label }) => (
 					<a
 						href={href}
-						class={`py-3 text-sm font-medium transition-colors ${
+						class={`py-3 text-xs font-medium uppercase tracking-[0.15em] transition-colors ${
 							isActive(href) ? 'text-brand-blue' : 'text-black hover:text-brand-blue'
 						}`}
 						aria-current={isActive(href) ? 'page' : undefined}
