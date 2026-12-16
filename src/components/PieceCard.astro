@@ -3,13 +3,15 @@ interface Props {
 	name: string;
 	image: string;
 	price: string;
+	width: number;
+	height: number;
 }
 
-const { name, image, price } = Astro.props;
+const { name, image, price, width, height } = Astro.props;
 ---
 
 <div>
-	<img src={image} alt={name} width="3" height="4" class="aspect-[3/4] object-cover w-full grayscale hover:grayscale-0 transition" />
+	<img src={image} alt={name} width={width} height={height} class="aspect-[3/4] object-cover w-full grayscale hover:grayscale-0 transition" />
 	<h3 class="mt-4 font-display uppercase text-lg">{name}</h3>
 	<p class="mt-1 text-brand-blue">{price}</p>
 </div>

@@ -23,22 +23,24 @@ const { collection } = Astro.props;
 			<div class="absolute inset-0 bg-black/60"></div>
 			<div class="relative flex h-full items-end">
 				<div class="mx-auto w-full max-w-6xl px-4 pb-16 md:px-6">
-					<h1 class="font-display text-5xl uppercase text-white">{collection.name}</h1>
+					<p class="mb-2 text-xs uppercase tracking-[0.3em] text-brand-blue-light">Coleção</p>
+					<h1 class="font-display text-5xl md:text-7xl uppercase text-white">{collection.name}</h1>
 					<p class="mt-2 text-brand-blue-light">{collection.year}</p>
 				</div>
 			</div>
 		</section>
 
 		<section class="mx-auto max-w-6xl px-4 py-24 md:px-6">
-			<p class="max-w-2xl text-black/70">{collection.description}</p>
+			<p class="text-xs uppercase tracking-[0.25em] text-brand-blue">Peças da coleção</p>
+			<p class="mt-6 max-w-2xl text-black/70">{collection.description}</p>
 
 			<div class="reveal mt-16 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
 				{collection.pieces.map((piece) => (
-					<PieceCard name={piece.name} image={piece.image} price={piece.price} />
+					<PieceCard name={piece.name} image={piece.image} price={piece.price} width={piece.width} height={piece.height} />
 				))}
 			</div>
 
-			<a href="/colecoes" class="inline-block mt-16 hover:text-brand-blue">← Voltar às coleções</a>
+			<a href="/colecoes" class="inline-block mt-16 text-sm uppercase tracking-[0.15em] hover:text-brand-blue">← Voltar às coleções</a>
 		</section>
 	</main>
 </Layout>
