@@ -14,6 +14,8 @@ const { slug, name, year, cover, description } = Astro.props;
 	<img
 		src={cover}
 		alt={name}
+		width="4"
+		height="5"
 		class="aspect-[4/5] w-full object-cover grayscale transition duration-500 group-hover:grayscale-0"
 	/>
 	<h3 class="mt-4 font-display text-xl uppercase">{name}</h3>

@@ -1,43 +1,64 @@
-# Astro Starter Kit: Minimal
+# REALRAPPER109 — Showcase Website
 
-```sh
-npm create astro@latest -- --template minimal
+Static site for the Brazilian streetwear brand **REALRAPPER109**. No e-commerce — brand manifesto, collections gallery, and about page.
+
+## Stack
+
+- **Astro 5** + **Tailwind CSS 4** (CSS-first `@theme`)
+- **Tinos** (serif, Google Fonts) — headings & body
+- Monochrome palette + brand blue `#2563EB`
+- Static output → `dist/` (deploy anywhere: Netlify, Vercel, Cloudflare Pages, GitHub Pages)
+
+## Commands
+
+```bash
+npm install          # install deps
+npm run dev          # dev server at http://localhost:4321
+npm run build        # production build to ./dist/
+npm run preview      # preview dist/ locally
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Project Structure
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+```
+src/
+├── pages/
+│   ├── index.astro              # Home: hero (video), manifesto, featured collection
+│   ├── colecoes/index.astro     # Collections index
+│   ├── colecoes/[slug].astro    # Collection detail + piece gallery
+│   └── sobre.astro              # About: manifesto, values, editorial
+├── components/
+│   ├── Header.astro             # Fixed header + logo + nav
+│   ├── Footer.astro             # Logo + copyright + social links
+│   ├── HeroSection.astro        # Full-bleed video/photo hero
+│   ├── CollectionCard.astro     # Collection teaser card
+│   └── PieceCard.astro          # Piece card in gallery
+├── data/
+│   └── collections.js           # All content data (manifest, collections, pieces)
+├── layouts/
+│   └── Layout.astro             # Base HTML, fonts, reveal script
+└── styles/
+    └── global.css               # Tailwind @theme tokens + base styles
+public/
+├── images/                      # 7 photos + logo (PNG, transparent)
+└── videos/
+    └── filme.mov                # Hero background video
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Content (edit in `src/data/collections.js`)
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+- `siteName` — brand string `REALRAPPER109`
+- `manifest` — brand manifesto text (shown on Home + About)
+- `values` — 3 pillars (Feito à mão, Edições limitadas, Identidade própria)
+- `collections[]` — each with `slug`, `name`, `year`, `description`, `cover`, `pieces[]`
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Deploy
 
-## 🧞 Commands
+Any static host. Example (Netlify):
+- Build command: `npm run build`
+- Publish directory: `dist`
+- No env vars required.
 
-All commands are run from the root of the project, from a terminal:
+---
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+*Generated with Astro. No CMS, no database — just files.*

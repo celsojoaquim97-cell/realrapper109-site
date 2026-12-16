@@ -3,6 +3,7 @@
 /* Brand design tokens */
 @theme {
   --color-brand-blue: #2563EB;
+  --color-brand-blue-light: #60A5FA;
   --font-display: "Tinos", "Times New Roman", Times, serif;
   --font-body: "Tinos", "Times New Roman", Times, serif;
 }
