@@ -8,7 +8,7 @@ export const collections = [
   {
     slug: 'transformers109',
     name: 'Transformers109',
-    year: '2026',
+    year: '2020',
     description: 'Peças com estampa geométrica aplicada à mão. Preto, branco e azul.',
     cover: '/images/capa-preta-1.jpg',
     pieces: [
