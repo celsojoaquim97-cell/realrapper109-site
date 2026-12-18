@@ -1,0 +1,23 @@
+import { test, expect } from '@playwright/test';
+
+test('home carrega com H1 da marca', async ({ page }) => {
+  await page.goto('/');
+  await expect(page).toHaveTitle(/REALRAPPER109/);
+  await expect(page.locator('h1')).toContainText('REALRAPPER109');
+});
+
+test('conteúdo visível sem JavaScript (reveal degrade-safe)', async ({ browser }) => {
+  const ctx = await browser.newContext({ javaScriptEnabled: false });
+  const page = await ctx.newPage();
+  await page.goto('/');
+  await expect(page.locator('text=Protocolo de rua')).toBeVisible();
+});
+
+test('menu móvel abre e fecha com Escape', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await page.locator('#menu-toggle').click();
+  await expect(page.locator('#mobile-menu')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#mobile-menu')).toBeHidden();
+});
