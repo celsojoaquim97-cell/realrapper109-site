@@ -27,3 +27,10 @@ test('rota inexistente devolve 404 com página própria', async ({ page }) => {
   expect(res?.status()).toBe(404);
   await expect(page.locator('h1')).toContainText('não encontrada');
 });
+
+test('site não serve .mov nem favicon.png pesado', async ({ page, request }) => {
+  await page.goto('/');
+  await expect(page.locator('video')).toHaveAttribute('src', '/videos/filme.mp4');
+  expect((await request.get('/favicon.png')).status()).toBe(404);
+  expect((await request.get('/videos/filme.mov')).status()).toBe(404);
+});
