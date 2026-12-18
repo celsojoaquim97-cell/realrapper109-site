@@ -9,10 +9,14 @@ interface Props {
 }
 
 const { title, description = 'REALRAPPER109 — marca de streetwear' } = Astro.props;
+
+const pageTitle = `${title} | REALRAPPER109`;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL('/images/editorial-bw.jpg', Astro.site);
 ---
 
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-PT">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -50,6 +54,13 @@ const { title, description = 'REALRAPPER109 — marca de streetwear' } = Astro.p
 			})();
 		</script>
 		<meta name="description" content={description} />
+		<link rel="canonical" href={canonicalURL} />
+		<meta property="og:title" content={pageTitle} />
+		<meta property="og:description" content={description} />
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content={canonicalURL} />
+		<meta property="og:image" content={ogImage} />
+		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="generator" content={Astro.generator} />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -58,7 +69,7 @@ const { title, description = 'REALRAPPER109 — marca de streetwear' } = Astro.p
 			href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400&display=swap"
 			rel="stylesheet"
 		/>
-		<title>{title} | REALRAPPER109</title>
+		<title>{pageTitle}</title>
 	</head>
 	<body>
 		<Header />
