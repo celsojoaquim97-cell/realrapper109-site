@@ -21,3 +21,9 @@ test('menu móvel abre e fecha com Escape', async ({ page }) => {
   await page.keyboard.press('Escape');
   await expect(page.locator('#mobile-menu')).toBeHidden();
 });
+
+test('rota inexistente devolve 404 com página própria', async ({ page }) => {
+  const res = await page.goto('/nao-existe');
+  expect(res?.status()).toBe(404);
+  await expect(page.locator('h1')).toContainText('não encontrada');
+});

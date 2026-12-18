@@ -1,0 +1,23 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Página não encontrada">
+	<main class="pt-16">
+		<section class="mx-auto flex min-h-[60vh] max-w-6xl flex-col justify-center px-4 py-24 md:px-6">
+			<p class="text-xs uppercase tracking-[0.25em] text-brand-blue">Erro 404</p>
+			<h1 class="mt-4 font-display text-3xl md:text-5xl font-bold uppercase leading-[0.9]">
+				Página não encontrada
+			</h1>
+			<p class="mt-6 text-lg text-black/70">
+				O caminho que procuras não existe ou foi movido.
+			</p>
+			<a
+				href="/"
+				class="mt-8 inline-block w-fit border-b border-brand-blue pb-1 text-sm font-bold uppercase tracking-wide text-brand-blue transition hover:text-black hover:border-black"
+			>
+				← Voltar ao início
+			</a>
+		</section>
+	</main>
+</Layout>
