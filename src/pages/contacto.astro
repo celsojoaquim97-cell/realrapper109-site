@@ -1,0 +1,107 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+	title="Contacto"
+	description="Contacta a REALRAPPER109 por email, WhatsApp, Instagram ou através do formulário de contacto."
+>
+	<main class="pt-16">
+		<section class="mx-auto max-w-6xl px-4 pt-24 md:px-6">
+			<p class="text-xs uppercase tracking-[0.25em] text-brand-blue">Contacto</p>
+			<h1 class="mt-4 font-display text-3xl md:text-5xl font-bold uppercase leading-[0.9]">Contacto</h1>
+			<p class="mt-8 max-w-3xl text-xl leading-relaxed text-black/80">
+				Para questões sobre encomendas, produtos ou colaborações, usa um dos canais abaixo.
+			</p>
+		</section>
+
+		<section class="mx-auto max-w-6xl px-4 py-24 md:px-6">
+			<div class="grid gap-16 md:grid-cols-2">
+				<div>
+					<h2 class="text-lg uppercase font-bold">Canais</h2>
+					<ul class="mt-6 space-y-6">
+						<li class="border-t border-brand-blue pt-6">
+							<p class="text-xs uppercase tracking-[0.2em] font-bold">Email</p>
+							<p class="mt-2 text-base text-black/70">
+								<span class="font-bold text-brand-blue">[POR PREENCHER — endereço de email]</span>
+							</p>
+						</li>
+						<li class="border-t border-brand-blue pt-6">
+							<p class="text-xs uppercase tracking-[0.2em] font-bold">WhatsApp</p>
+							<p class="mt-2 text-base text-black/70">
+								<span class="font-bold text-brand-blue">[POR PREENCHER — número de WhatsApp]</span>
+							</p>
+						</li>
+						<li class="border-t border-brand-blue pt-6">
+							<p class="text-xs uppercase tracking-[0.2em] font-bold">Instagram</p>
+							<p class="mt-2 text-base text-black/70">
+								<a
+									href="https://www.instagram.com/raelrapper109"
+									class="text-brand-blue underline"
+									rel="noopener noreferrer"
+									target="_blank">@raelrapper109</a
+								>
+							</p>
+						</li>
+					</ul>
+				</div>
+
+				<div>
+					<h2 class="text-lg uppercase font-bold">Formulário</h2>
+					<form name="contacto" method="POST" data-netlify="true" class="mt-6 space-y-6">
+						<input type="hidden" name="form-name" value="contacto" />
+						<p hidden>
+							<label>Não preencher: <input type="text" name="bot-field" hidden /></label>
+						</p>
+
+						<div>
+							<label for="nome" class="text-xs uppercase tracking-[0.2em] font-bold">Nome</label>
+							<input
+								id="nome"
+								name="nome"
+								type="text"
+								required
+								autocomplete="name"
+								class="mt-2 w-full border border-black/20 bg-transparent px-4 py-3 text-base focus:border-brand-blue focus:outline-none"
+							/>
+						</div>
+
+						<div>
+							<label for="email" class="text-xs uppercase tracking-[0.2em] font-bold">Email</label>
+							<input
+								id="email"
+								name="email"
+								type="email"
+								required
+								autocomplete="email"
+								class="mt-2 w-full border border-black/20 bg-transparent px-4 py-3 text-base focus:border-brand-blue focus:outline-none"
+							/>
+						</div>
+
+						<div>
+							<label for="mensagem" class="text-xs uppercase tracking-[0.2em] font-bold">Mensagem</label>
+							<textarea
+								id="mensagem"
+								name="mensagem"
+								rows="6"
+								required
+								class="mt-2 w-full border border-black/20 bg-transparent px-4 py-3 text-base focus:border-brand-blue focus:outline-none"
+							></textarea>
+						</div>
+
+						<button
+							type="submit"
+							class="bg-brand-blue px-8 py-4 text-xs font-bold uppercase tracking-[0.2em] text-white hover:bg-black"
+						>
+							Enviar
+						</button>
+					</form>
+					<p class="mt-6 text-sm leading-relaxed text-black/60">
+						O formulário é processado pelo Netlify Forms e funciona após a publicação do site. Em
+						desenvolvimento local, as submissões não são processadas — comportamento esperado.
+					</p>
+				</div>
+			</div>
+		</section>
+	</main>
+</Layout>
