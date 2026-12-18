@@ -10,8 +10,9 @@ export default defineConfig({
     url: 'http://localhost:4321',
     reuseExistingServer: !process.env.CI,
     env: {
-      // Opt out of Astro's agent auto-backgrounding so Playwright can manage the server.
-      ASTRO_DEV_BACKGROUND: '1',
+      // '0' is Astro's documented opt-out: keep the server in the foreground so Playwright
+      // manages it (while also suppressing agent auto-backgrounding); '1' marks a background server.
+      ASTRO_DEV_BACKGROUND: '0',
     },
   },
 });
