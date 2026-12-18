@@ -2,8 +2,9 @@
 
 /* Brand design tokens */
 @theme {
-  --color-brand-blue: #2563EB;
-  --color-brand-blue-light: #60A5FA;
+  --color-black: #111111;
+  --color-white: #F4F4F0;
+  --color-brand-blue: #174C91;
   --font-display: "Tinos", "Times New Roman", Times, serif;
   --font-body: "Tinos", "Times New Roman", Times, serif;
 }
