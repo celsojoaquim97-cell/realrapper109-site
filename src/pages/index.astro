@@ -3,7 +3,9 @@ import Layout from '../layouts/Layout.astro';
 import HeroSection from '../components/HeroSection.astro';
 import CollectionCard from '../components/CollectionCard.astro';
 import { collections, manifest } from '../data/collections';
+import { getProducts } from '../lib/products';
 
+const featuredProducts = getProducts().slice(0, 4);
 const featured = collections[0];
 ---
 
@@ -15,9 +17,12 @@ const featured = collections[0];
 		<HeroSection
 			image="/images/capa-preta-1.jpg"
 			video="/videos/filme.mp4"
-			heading="REALRAPPER109"
-			subheading="Streetwear de rua. Estampas geométricas aplicadas à mão — preto, branco e azul."
-			slogan="Assim é Assim."
+			heading="NOT MADE TO BLEND IN"
+			subheading="Streetwear. Identity. Individuality."
+			ctaLabel="SHOP NOW"
+			ctaHref="/shop"
+			secondaryLabel="A marca"
+			secondaryHref="/sobre"
 		/>
 
 		<section class="reveal py-24">
@@ -36,10 +41,48 @@ const featured = collections[0];
 			</div>
 		</section>
 
+		<section class="reveal py-24" id="destaques">
+			<div class="mx-auto max-w-6xl px-4 md:px-6">
+				<div class="flex flex-wrap items-end justify-between gap-4">
+					<h2 class="text-xl md:text-3xl font-bold uppercase leading-[0.95]">
+						Produtos em destaque
+					</h2>
+					<a
+						href="/shop"
+						class="text-sm uppercase tracking-[0.2em] text-brand-blue hover:underline"
+					>
+						Ver shop →
+					</a>
+				</div>
+				<div class="mt-8 grid grid-cols-2 gap-6 md:grid-cols-4">
+					{
+						featuredProducts.map((product) => (
+							<a
+								href={`/produto/${product.handle}`}
+								class="group block"
+								data-featured-product
+							>
+								<img
+									src={product.image}
+									alt={product.name}
+									width={product.width}
+									height={product.height}
+									loading="lazy"
+									class="aspect-[3/4] w-full object-cover grayscale transition group-hover:grayscale-0"
+								/>
+								<h3 class="mt-4 font-display text-lg uppercase">{product.name}</h3>
+								<p class="mt-1 text-brand-blue">{product.price}</p>
+							</a>
+						))
+					}
+				</div>
+			</div>
+		</section>
+
 		<section class="reveal py-24">
 			<div class="mx-auto max-w-6xl px-4 md:px-6">
 				<h2 class="text-xl md:text-3xl font-bold uppercase leading-[0.95]">
-					Coleção atual
+					Coleções
 				</h2>
 				<div class="mt-8 max-w-md">
 					<CollectionCard
@@ -53,44 +96,69 @@ const featured = collections[0];
 			</div>
 		</section>
 
-		<section class="reveal py-24" id="peças">
-			<div class="mx-auto max-w-6xl px-4 md:px-6">
-				<h2 class="text-xl md:text-3xl font-bold uppercase leading-[0.95]">
-					Peças
-				</h2>
-				<div class="mt-8 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-					{
-						featured.pieces.map((piece) => (
-							<a href="/colecoes/transformers109">
-								<img
-									src={piece.image}
-									alt={piece.name}
-									width={piece.width}
-									height={piece.height}
-									class="aspect-[3/4] object-cover w-full grayscale hover:grayscale-0 transition"
-								/>
-								<p class="mt-2 text-xs uppercase tracking-wide">{piece.name}</p>
-							</a>
-						))
-					}
-				</div>
-			</div>
-		</section>
-
 		<section class="reveal relative h-[60vh] w-full overflow-hidden">
 			<img
 				src="/images/editorial-bw.jpg"
 				alt=""
 				width="1170"
 				height="2080"
+				loading="lazy"
 				class="absolute inset-0 h-full w-full object-cover"
 			/>
 			<div class="absolute inset-0 bg-black/60"></div>
 			<div class="relative flex h-full items-end">
 				<div class="mx-auto w-full max-w-6xl px-4 pb-16 md:px-6">
+					<p class="mb-4 text-xs uppercase tracking-[0.25em] text-white/70">
+						Identidade editorial
+					</p>
 					<blockquote class="max-w-2xl font-display text-2xl uppercase text-white md:text-4xl">
 						A rua é o ateliê. Cada peça é um registro único.
 					</blockquote>
+				</div>
+			</div>
+		</section>
+
+		<section class="reveal py-24">
+			<div class="mx-auto max-w-6xl px-4 md:px-6">
+				<div class="border-t border-brand-blue pt-10 md:flex md:items-end md:justify-between md:gap-12">
+					<div class="max-w-xl">
+						<h2 class="text-xl md:text-3xl font-bold uppercase leading-[0.95]">
+							Newsletter
+						</h2>
+						<p class="mt-3 text-sm leading-relaxed text-black/60">
+							Novidades, lançamentos e edições limitadas.
+						</p>
+					</div>
+					<form
+						name="newsletter"
+						method="POST"
+						data-netlify="true"
+						class="mt-6 w-full max-w-md md:mt-0"
+					>
+						<input type="hidden" name="form-name" value="newsletter" />
+						<p hidden>
+							<label>Não preencher: <input type="text" name="bot-field" hidden /></label>
+						</p>
+						<div>
+							<label for="newsletter-email" class="text-xs uppercase tracking-[0.2em] font-bold">
+								Email
+							</label>
+							<input
+								id="newsletter-email"
+								name="email"
+								type="email"
+								required
+								autocomplete="email"
+								class="mt-2 w-full border border-black/20 bg-transparent px-4 py-3 text-base focus:border-brand-blue focus:outline-none"
+							/>
+						</div>
+						<button
+							type="submit"
+							class="mt-4 bg-brand-blue px-8 py-4 text-xs font-bold uppercase tracking-[0.2em] text-white hover:bg-black"
+						>
+							Subscrever
+						</button>
+					</form>
 				</div>
 			</div>
 		</section>

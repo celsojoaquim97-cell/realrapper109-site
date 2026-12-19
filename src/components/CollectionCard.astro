@@ -7,10 +7,10 @@ interface Props {
 	description: string;
 }
 
-const { slug, name, year, cover, description } = Astro.props;
+const { name, year, cover, description } = Astro.props;
 ---
 
-<a href={`/colecoes/${slug}`} class="group block">
+<a href="/shop" class="group block">
 	<img
 		src={cover}
 		alt={name}

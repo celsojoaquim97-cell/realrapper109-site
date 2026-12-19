@@ -25,12 +25,11 @@ const values = [
 	<main class="pt-16">
 		<section class="mx-auto max-w-6xl px-4 pt-24 md:px-6">
 			<div class="grid gap-10 md:grid-cols-2 md:gap-12">
-				<div>
+				<div class="flex flex-col justify-center">
 					<p class="text-xs uppercase tracking-[0.25em] text-brand-blue">Sobre</p>
-					<h1 class="mt-4 font-display text-3xl md:text-5xl font-bold uppercase leading-[0.9]">Sobre</h1>
-					<p class="mt-8 text-xl leading-relaxed text-black/80">
-						{manifest}
-					</p>
+					<h1 class="mt-4 font-display text-3xl md:text-5xl font-bold uppercase leading-[0.9]">
+						Sobre a marca
+					</h1>
 				</div>
 				<img
 					src="/images/editorial-bw.jpg"
@@ -39,6 +38,66 @@ const values = [
 					height="2080"
 					class="h-full min-h-[400px] w-full object-cover"
 				/>
+			</div>
+		</section>
+
+		<section class="mx-auto max-w-6xl px-4 pt-24 md:px-6">
+			<div class="grid gap-6 border-t border-brand-blue pt-10 md:grid-cols-[220px_1fr] md:gap-12">
+				<h2 class="text-lg uppercase font-bold md:text-xl">Origem</h2>
+				<div class="space-y-4 text-base leading-relaxed text-black/70">
+					<p>
+						<span class="font-bold text-brand-blue">[POR PREENCHER — ano, cidade, fundador]</span>
+					</p>
+					<p class="text-black/80">{manifest}</p>
+				</div>
+			</div>
+		</section>
+
+		<section class="mx-auto max-w-6xl px-4 pt-16 md:px-6">
+			<div class="grid gap-6 border-t border-brand-blue pt-10 md:grid-cols-[220px_1fr] md:gap-12">
+				<h2 class="text-lg uppercase font-bold md:text-xl">Filosofia</h2>
+				<p class="max-w-3xl font-display text-xl leading-relaxed text-black md:text-2xl">
+					{manifest}
+				</p>
+			</div>
+		</section>
+
+		<section class="mx-auto max-w-6xl px-4 pt-16 md:px-6">
+			<div class="grid gap-6 border-t border-brand-blue pt-10 md:grid-cols-[220px_1fr] md:gap-12">
+				<h2 class="text-lg uppercase font-bold md:text-xl">Processo criativo</h2>
+				<div class="space-y-3 text-base leading-relaxed text-black/70">
+					<p class="text-xs uppercase tracking-[0.2em] font-bold text-brand-blue">Feito à mão</p>
+					<p>Estampas geométricas aplicadas uma a uma, peça por peça.</p>
+				</div>
+			</div>
+		</section>
+
+		<section class="mx-auto max-w-6xl px-4 pt-16 md:px-6">
+			<div class="grid gap-6 border-t border-brand-blue pt-10 md:grid-cols-[220px_1fr] md:gap-12">
+				<h2 class="text-lg uppercase font-bold md:text-xl">Identidade</h2>
+				<div class="space-y-3 text-base leading-relaxed text-black/70">
+					<p class="text-xs uppercase tracking-[0.2em] font-bold text-brand-blue">Identidade própria</p>
+					<p>Preto, branco e azul. Nada além do essencial.</p>
+				</div>
+			</div>
+		</section>
+
+		<section class="mx-auto max-w-6xl px-4 pt-16 md:px-6">
+			<div class="grid gap-6 border-t border-brand-blue pt-10 md:grid-cols-[220px_1fr] md:gap-12">
+				<h2 class="text-lg uppercase font-bold md:text-xl">Cultura urbana</h2>
+				<blockquote class="max-w-3xl font-display text-xl uppercase leading-relaxed text-black md:text-2xl">
+					A rua é o ateliê. Cada peça é um registro único.
+				</blockquote>
+			</div>
+		</section>
+
+		<section class="mx-auto max-w-6xl px-4 pt-16 md:px-6">
+			<div class="grid gap-6 border-t border-brand-blue pt-10 md:grid-cols-[220px_1fr] md:gap-12">
+				<h2 class="text-lg uppercase font-bold md:text-xl">Exclusividade</h2>
+				<div class="space-y-3 text-base leading-relaxed text-black/70">
+					<p class="text-xs uppercase tracking-[0.2em] font-bold text-brand-blue">Edições limitadas</p>
+					<p>Poucas unidades de cada peça — quem veste, não repete.</p>
+				</div>
 			</div>
 		</section>
 
