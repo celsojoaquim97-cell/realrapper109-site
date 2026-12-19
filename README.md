@@ -1,64 +1,110 @@
-# REALRAPPER109 — Showcase Website
+# REALRAPPER109 — Website
 
-Static site for the Brazilian streetwear brand **REALRAPPER109**. No e-commerce — brand manifesto, collections gallery, and about page.
+Static website for the streetwear brand **REALRAPPER109**. Copy is in European Portuguese (`pt-PT`) for the initial market, Portugal.
+
+The shop is currently a showcase: product pages show real catalogue pieces but checkout is disabled ("Disponível em breve"). E-commerce Shopify: Fase 3 — ver spec (`docs/superpowers/specs/2026-12-18-shopify-headless-design.md`).
 
 ## Stack
 
-- **Astro 5** + **Tailwind CSS 4** (CSS-first `@theme`)
-- **Tinos** (serif, Google Fonts) — headings & body
-- Monochrome palette + brand blue `#2563EB`
-- Static output → `dist/` (deploy anywhere: Netlify, Vercel, Cloudflare Pages, GitHub Pages)
+- **Astro 7.5** (static output) + **Tailwind CSS 4.3** via `@tailwindcss/vite` (CSS-first `@theme`)
+- **`@astrojs/sitemap`** for the sitemap
+- **Tinos** (serif, Google Fonts) — display & body
+- **Playwright** (`@playwright/test`) for end-to-end tests
+- Node `>=22.23.4`
+
+## Brand palette
+
+Defined in `src/styles/global.css`:
+
+| Token | Hex | Use |
+|---|---|---|
+| `--color-black` | `#111111` | Text, dark sections |
+| `--color-white` | `#F4F4F0` | Page background |
+| `--color-brand-blue` | `#174C91` | Accents, links, CTAs |
+
+The brand brief also specifies grey `#A5A5A0`; it is not yet a Tailwind token — use an arbitrary value if needed.
 
 ## Commands
 
 ```bash
-npm install          # install deps
+npm install          # install dependencies
 npm run dev          # dev server at http://localhost:4321
 npm run build        # production build to ./dist/
-npm run preview      # preview dist/ locally
+npm run preview      # serve ./dist/ locally
+npm test             # run Playwright suite (starts its own dev server)
 ```
 
-## Project Structure
+Run a single spec with `npx playwright test tests/shop.spec.ts`.
+
+## Project structure
 
 ```
 src/
 ├── pages/
-│   ├── index.astro              # Home: hero (video), manifesto, featured collection
-│   ├── colecoes/index.astro     # Collections index
-│   ├── colecoes/[slug].astro    # Collection detail + piece gallery
-│   └── sobre.astro              # About: manifesto, values, editorial
+│   ├── index.astro                    # Home: hero (video), manifesto, destaques, editorial, newsletter
+│   ├── shop.astro                     # Shop: categorias, pesquisa, ordenação
+│   ├── produto/[handle].astro         # Product detail (static paths from product data)
+│   ├── sobre.astro                    # About: origem, filosofia, processo, identidade
+│   ├── contacto.astro                 # Contact channels + Netlify form
+│   ├── envios-e-devolucoes.astro      # Shipping & returns (PT, Angola "em breve")
+│   ├── privacidade.astro              # Privacy (RGPD)
+│   ├── cookies.astro                  # Cookies
+│   ├── termos.astro                   # Terms
+│   ├── devolucoes.astro               # Returns process
+│   └── 404.astro                      # Custom not-found page
 ├── components/
-│   ├── Header.astro             # Fixed header + logo + nav
-│   ├── Footer.astro             # Logo + copyright + social links
-│   ├── HeroSection.astro        # Full-bleed video/photo hero
-│   ├── CollectionCard.astro     # Collection teaser card
-│   └── PieceCard.astro          # Piece card in gallery
+│   ├── Header.astro                   # Fixed header, desktop + mobile nav
+│   ├── Footer.astro                   # Logo, navigation, social links
+│   ├── HeroSection.astro              # Full-bleed video/photo hero
+│   ├── CollectionCard.astro           # Collection teaser
+│   ├── PieceCard.astro                # Piece card
+│   └── Analytics.astro                # GA4 / Meta Pixel, gated by env vars
 ├── data/
-│   └── collections.js           # All content data (manifest, collections, pieces)
+│   └── collections.js                 # Brand manifesto + real catalogue content
+├── lib/
+│   └── products.ts                    # Product view-model derived from collections
 ├── layouts/
-│   └── Layout.astro             # Base HTML, fonts, reveal script
+│   └── Layout.astro                   # Base HTML, SEO tags, fonts, reveal script
 └── styles/
-    └── global.css               # Tailwind @theme tokens + base styles
+    └── global.css                     # Tailwind @theme tokens + base styles
 public/
-├── images/                      # 7 photos + logo (PNG, transparent)
-└── videos/
-    └── filme.mov                # Hero background video
+├── images/                            # Logo + product/editorial photos
+├── videos/filme.mp4                   # Hero background video
+├── favicon.svg
+└── robots.txt
+tests/                                 # Playwright specs (smoke, SEO, palette, shop, product, legal, contact, analytics)
+docs/superpowers/                      # Design spec + implementation plan
+netlify.toml                           # Build settings + /colecoes redirects
 ```
 
-## Content (edit in `src/data/collections.js`)
+`media/filme.mov` is the source video; the site serves the converted `public/videos/filme.mp4`.
 
-- `siteName` — brand string `REALRAPPER109`
-- `manifest` — brand manifesto text (shown on Home + About)
-- `values` — 3 pillars (Feito à mão, Edições limitadas, Identidade própria)
-- `collections[]` — each with `slug`, `name`, `year`, `description`, `cover`, `pieces[]`
+## Content and data
 
-## Deploy
+- `src/data/collections.js` — `siteName`, `manifest`, and the real collection/pieces (names, prices, images). This is the single content source.
+- `src/lib/products.ts` — derives product handles (slugified names), prices and categories from `collections[0].pieces`; used by `/shop`, `/produto/[handle]` and the home highlights.
 
-Any static host. Example (Netlify):
+Commercial data that still depends on the owner is marked literally as `[POR PREENCHER — ...]` in the pages. Do not replace these with invented values (prices, sizes, measurements, composition, stock, shipping costs/deadlines, fiscal data).
+
+## Routing
+
+- `/colecoes` and `/colecoes/*` redirect with `301` to `/shop` (configured in `netlify.toml`; there are no collection pages in `src/pages`).
+- Product pages are generated statically from the product data.
+
+## SEO and analytics
+
+- `lang="pt-PT"`, per-page `<title>`/description, canonical, Open Graph and Twitter card.
+- Canonical site: `https://realrapper109.netlify.app` (configured in `astro.config.mjs`).
+- Sitemap generated by `@astrojs/sitemap`; `public/robots.txt` points to it.
+- Analytics scripts are only rendered when `PUBLIC_GA4_ID` / `PUBLIC_META_PIXEL_ID` are set; with no IDs, no analytics scripts load.
+
+## Deploy (Netlify)
+
+`netlify.toml` lives at the repo root:
+
 - Build command: `npm run build`
 - Publish directory: `dist`
-- No env vars required.
 
----
+Netlify Forms handles the contact and newsletter forms; submissions are processed only after a deploy (local dev submissions are expected not to work). Optional environment variables: `PUBLIC_GA4_ID`, `PUBLIC_META_PIXEL_ID`.
 
-*Generated with Astro. No CMS, no database — just files.*
+Production deploy is out of scope until the owner approves it; preview deploys also require approval.

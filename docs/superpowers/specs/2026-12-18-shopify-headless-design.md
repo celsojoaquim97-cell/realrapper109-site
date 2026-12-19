@@ -1,7 +1,7 @@
 # Design — RealRapper109: Website Premium + E-commerce (Shopify Headless)
 
 **Data:** 2026-12-18
-**Estado:** Aguarda aprovação do proprietário
+**Estado:** Fases 1–2 implementadas; Fases 3–6 pendentes (Fase 3 aguarda aprovação do proprietário e respostas da §8)
 **Decisão do proprietário:** Opção A — Shopify headless
 
 ---
