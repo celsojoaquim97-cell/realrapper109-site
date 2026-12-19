@@ -70,6 +70,7 @@ src/
 public/
 ├── images/                            # Logo + product/editorial photos
 ├── videos/filme.mp4                   # Hero background video
+├── favicon.ico                        # Legacy browser favicon fallback
 ├── favicon.svg
 └── robots.txt
 tests/                                 # Playwright specs (smoke, SEO, palette, shop, product, legal, contact, analytics)

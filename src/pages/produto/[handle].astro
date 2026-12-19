@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import PieceCard from '../../components/PieceCard.astro';
 import { getProducts, getRelated } from '../../lib/products';
+import { collections } from '../../data/collections';
 
 export function getStaticPaths() {
 	return getProducts().map((product) => ({ params: { handle: product.handle }, props: { product } }));
@@ -9,6 +10,7 @@ export function getStaticPaths() {
 
 const { product } = Astro.props;
 const related = getRelated(product.handle);
+const collectionName = collections.find((c) => c.slug === product.collectionSlug)?.name ?? product.collectionSlug;
 
 const details = ['Tamanhos', 'Tabela de medidas', 'Composição', 'Descrição', 'Acabamentos', 'Disponibilidade'];
 ---
@@ -27,7 +29,7 @@ const details = ['Tamanhos', 'Tabela de medidas', 'Composição', 'Descrição',
 					/>
 				</div>
 				<div>
-					<p class="text-xs uppercase tracking-[0.25em] text-brand-blue">{product.collectionSlug}</p>
+					<p class="text-xs uppercase tracking-[0.25em] text-brand-blue">{collectionName}</p>
 					<h1 class="mt-4 font-display text-3xl md:text-5xl font-bold uppercase leading-[0.9]">{product.name}</h1>
 					{product.category && (
 						<p class="mt-4 text-xs uppercase tracking-[0.25em] text-brand-blue">{product.category}</p>

@@ -16,3 +16,27 @@ for (const p of pages) {
     await expect(page.locator('body')).toContainText('[POR PREENCHER');
   });
 }
+
+const spacingPatterns: Array<{ pattern: RegExp; description: string }> = [
+  { pattern: /[^\s]:\[/, description: 'marcador [ imediatamente após dois pontos' },
+  { pattern: /\.[[]/, description: 'marcador [ imediatamente após ponto final' },
+  { pattern: /\.[A-ZÁÉÍÓÚÃÕÇ]/, description: 'maiúscula imediatamente após ponto final' },
+  { pattern: /:[A-ZÁÉÍÓÚÃÕÇ]/, description: 'maiúscula imediatamente após dois pontos' },
+];
+
+for (const p of pages) {
+  test(`${p.path} mantém espaçamento correto entre elementos inline`, async ({ page }) => {
+    await page.goto(p.path);
+    const text = await page.locator('body').innerText();
+    for (const { pattern, description } of spacingPatterns) {
+      expect(text, `${p.path}: ${description}`).not.toMatch(pattern);
+    }
+  });
+}
+
+test('/termos não afirma IVA incluído antes de confirmar', async ({ page }) => {
+  await page.goto('/termos');
+  const text = await page.locator('body').innerText();
+  expect(text).not.toContain('Preços apresentados com IVA:');
+  expect(text).toContain('Preços e IVA:');
+});
