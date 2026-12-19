@@ -108,7 +108,7 @@ const sorts = [
 		const search = document.querySelector<HTMLInputElement>('input[type="search"]');
 		const sort = document.querySelector<HTMLSelectElement>('[data-sort]');
 		const empty = document.querySelector<HTMLElement>('[data-empty]');
-		const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-category]'));
+		const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('button[data-category]'));
 
 		if (grid && search && sort && empty) {
 			const cards = Array.from(grid.querySelectorAll<HTMLElement>('[data-product]'));
