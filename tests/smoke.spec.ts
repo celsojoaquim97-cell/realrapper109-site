@@ -28,6 +28,13 @@ test('rota inexistente devolve 404 com página própria', async ({ page }) => {
   await expect(page.locator('h1')).toContainText('não encontrada');
 });
 
+test('home não liga para rotas de coleção antigas', async ({ page }) => {
+  for (const path of ['/', '/shop', '/sobre']) {
+    await page.goto(path);
+    expect(await page.locator('a[href^="/colecoes"]').count()).toBe(0);
+  }
+});
+
 test('site não serve .mov nem favicon.png pesado', async ({ page, request }) => {
   await page.goto('/');
   await expect(page.locator('video')).toHaveAttribute('src', '/videos/filme.mp4');
